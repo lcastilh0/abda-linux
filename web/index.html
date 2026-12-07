@@ -108,20 +108,26 @@
         </div>
         <div class="win-body">
           <div class="editor-bar">
-            <input id="editor-path" type="text" value="/root/Documents/welcome.txt" />
+            <input id="editor-path" type="text" value="/root/Documents/welcome.py" />
+            <span id="editor-lang" class="tools-badge" style="padding: 4px 8px; font-size: 11px">PYTHON</span>
             <button id="editor-save-btn" class="btn-primary" type="button">Save</button>
             <button id="editor-run-btn" class="btn-ghost" type="button">▶ Run</button>
           </div>
-          <textarea id="editor-area">Welcome to Abda Linux 1.0!
+          <div class="editor-stack">
+            <pre id="editor-highlight" aria-hidden="true"></pre>
+            <textarea id="editor-area" spellcheck="false"># Welcome to Abda Linux 1.0!
+def greet(name):
+  print(f"Hello from {name}!")
 
-Create folders and files in Files, edit them here, and save directly to the system.
+greet("Abda Linux")
 </textarea>
+          </div>
         </div>
         <div class="win-resize"></div>
       </section>
 
       <!-- Window: System Monitor -->
-      <section class="window hidden" id="win-monitor" data-app="monitor" data-icon="📊" data-title="System Monitor" style="top: 96px; left: 270px; width: 490px; height: 340px">
+      <section class="window hidden" id="win-monitor" data-app="monitor" data-icon="📊" data-title="System Monitor" style="top: 96px; left: 270px; width: 520px; height: 390px">
         <div class="win-header">
           <div class="win-title"><span>📊</span><span>System Monitor</span></div>
           <div class="win-controls">
@@ -138,18 +144,80 @@ Create folders and files in Files, edit them here, and save directly to the syst
                 <div id="mon-status" class="stat-value">Starting...</div>
               </div>
               <div class="stat-card">
-                <div class="stat-label">Uptime</div>
+                <div class="stat-label">Kernel Uptime</div>
                 <div id="mon-uptime" class="stat-value">0m 00s</div>
               </div>
+              <div class="stat-card">
+                <div class="stat-label">CPU &amp; Load</div>
+                <div id="mon-cpu" class="stat-value">4 vCPU</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Disk (/)</div>
+                <div id="mon-disk" class="stat-value">-</div>
+              </div>
               <div class="stat-card" style="grid-column: span 2">
-                <div class="stat-label">Memory Usage</div>
-                <div id="mon-mem" class="stat-value">Calculating...</div>
-                <div class="bar-track"><div id="mon-mem-bar" class="bar-fill" style="width: 20%"></div></div>
+                <div class="stat-label">Linux Memory Usage</div>
+                <div id="mon-mem" class="stat-value">Waiting for telemetry...</div>
+                <div class="bar-track"><div id="mon-mem-bar" class="bar-fill" style="width: 15%"></div></div>
               </div>
             </div>
-            <div style="margin-top: auto; display: flex; justify-content: flex-end">
+            <div style="margin-top: auto; display: flex; justify-content: flex-end; gap: 8px">
+              <button id="mon-refresh-btn" class="btn-ghost" type="button">↻ Refresh</button>
               <button id="mon-run-ps" class="btn-primary" type="button">View Processes in Terminal</button>
             </div>
+          </div>
+        </div>
+        <div class="win-resize"></div>
+      </section>
+
+      <!-- Window: Visual Git Client -->
+      <section class="window hidden" id="win-git" data-app="git" data-icon="🌿" data-title="Git" style="top: 74px; left: 200px; width: 640px; height: 470px">
+        <div class="win-header">
+          <div class="win-title"><span>🌿</span><span>Abda Git</span></div>
+          <div class="win-controls">
+            <button class="win-btn min" title="Minimize">−</button>
+            <button class="win-btn max" title="Maximize">□</button>
+            <button class="win-btn close" title="Close">×</button>
+          </div>
+        </div>
+        <div class="win-body">
+          <div class="editor-bar">
+            <input id="git-repo-path" type="text" value="/root/Projects/my-app" placeholder="/root/Projects/repo" />
+            <button id="git-refresh-btn" class="btn-primary" type="button">↻ Status</button>
+            <button id="git-init-btn" class="btn-ghost" type="button">Init Repo</button>
+          </div>
+          <div class="app-content">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <strong id="git-branch" style="font-size: 13px; color: var(--mint)">Branch: -</strong>
+              <span style="font-size: 11.5px; color: var(--muted)">Enter a project path and click Status</span>
+            </div>
+            <div style="font-size: 11.5px; color: var(--muted)">Working Tree Status</div>
+            <pre id="git-status-out" class="code-box">Click "↻ Status" to inspect a Git repository.</pre>
+            <div style="font-size: 11.5px; color: var(--muted)">Recent Commits</div>
+            <pre id="git-log-out" class="code-box"></pre>
+            <div style="display: flex; gap: 8px; margin-top: auto">
+              <input id="git-commit-msg" type="text" placeholder="Commit message..." style="flex:1;background:#181918;border:1px solid #3c3e3c;color:var(--text);padding:6px 10px;border-radius:5px;font-size:12.5px" />
+              <button id="git-commit-btn" class="btn-primary" type="button">Stage &amp; Commit</button>
+            </div>
+          </div>
+        </div>
+        <div class="win-resize"></div>
+      </section>
+
+      <!-- Window: Abda Extensions & Themes Store -->
+      <section class="window hidden" id="win-store" data-app="store" data-icon="🧩" data-title="Extensions" style="top: 70px; left: 230px; width: 650px; height: 460px">
+        <div class="win-header">
+          <div class="win-title"><span>🧩</span><span>Abda Extensions &amp; Themes</span></div>
+          <div class="win-controls">
+            <button class="win-btn min" title="Minimize">−</button>
+            <button class="win-btn max" title="Maximize">□</button>
+            <button class="win-btn close" title="Close">×</button>
+          </div>
+        </div>
+        <div class="win-body">
+          <div class="app-content">
+            <div style="font-size: 12.5px; color: var(--muted)">Install themes, starter templates, and system packages with one click.</div>
+            <div id="store-grid" class="card-grid"></div>
           </div>
         </div>
         <div class="win-resize"></div>
@@ -284,11 +352,25 @@ Create folders and files in Files, edit them here, and save directly to the syst
                 <div class="m-desc">Browse folders and manage files</div>
               </div>
             </div>
-            <div class="menu-item" data-app="editor" data-cat="accessories" data-keywords="editor text code notes script">
+            <div class="menu-item" data-app="editor" data-cat="accessories" data-keywords="editor text code notes script syntax">
               <span class="m-ico">📝</span>
               <div>
                 <div class="m-title">Abda Editor</div>
-                <div class="m-desc">Text and script editor</div>
+                <div class="m-desc">Code &amp; text editor with syntax highlighting</div>
+              </div>
+            </div>
+            <div class="menu-item" data-app="git" data-cat="system" data-keywords="git commit repo branch diff version control">
+              <span class="m-ico">🌿</span>
+              <div>
+                <div class="m-title">Abda Git</div>
+                <div class="m-desc">Visual Git status, log, and commits</div>
+              </div>
+            </div>
+            <div class="menu-item" data-app="store" data-cat="preferences" data-keywords="store extensions themes packages plugins">
+              <span class="m-ico">🧩</span>
+              <div>
+                <div class="m-title">Extensions &amp; Themes</div>
+                <div class="m-desc">Install themes, starters, and packages</div>
               </div>
             </div>
             <div class="menu-item" data-app="monitor" data-cat="system" data-keywords="monitor system memory cpu processes">
@@ -331,6 +413,8 @@ Create folders and files in Files, edit them here, and save directly to the syst
           <button class="quick-btn" data-app="terminal" title="Terminal">💻</button>
           <button class="quick-btn" data-app="files" title="Files">📁</button>
           <button class="quick-btn" data-app="editor" title="Editor">📝</button>
+          <button class="quick-btn" data-app="git" title="Abda Git">🌿</button>
+          <button class="quick-btn" data-app="store" title="Extensions &amp; Themes">🧩</button>
           <button class="quick-btn" data-app="settings" title="Settings">⚙️</button>
           <div class="panel-sep"></div>
           <div id="window-list"></div>

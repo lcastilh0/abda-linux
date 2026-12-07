@@ -2,7 +2,7 @@
 
 export HISTCONTROL=ignorespace:ignoredups
 export PS1='\[\033[1;36m\]abda\[\033[0m\]@\[\033[1;34m\]abda-linux\[\033[0m\]:\[\033[1;37m\]\w\[\033[0m\]\$ '
-export PROMPT_COMMAND='/usr/local/bin/abda-sync tree /root 2>/dev/null'
+export PROMPT_COMMAND='/usr/local/bin/abda-sync tree /root 2>/dev/null; /usr/local/bin/abda-sync stats 2>/dev/null'
 
 if [ -z "$ABDA_WELCOMED" ]; then
     export ABDA_WELCOMED=1

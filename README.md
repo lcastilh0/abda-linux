@@ -117,8 +117,8 @@ abda/
 
 - [x] Persistent `/root` storage via IndexedDB (`abda save` + auto-restore on boot)
 - [x] Modular frontend architecture (`core/`, `services/`, `apps/`)
-- [ ] Syntax highlighting in Abda Editor (CodeMirror)
-- [ ] Visual Git client (`status`, `diff`, `commit`)
-- [ ] Node.js & Python `venv` manager
-- [ ] Real-time VM CPU/RAM telemetry in System Monitor
-- [ ] Abda App & Extension Registry (`abda install` custom apps/themes)
+- [x] Syntax highlighting in Abda Editor (Python, JS, Bash, JSON, Markdown)
+- [x] Visual Git client (`status`, `log`, `init`, `Stage & Commit`)
+- [x] Node.js & Python `venv` manager (`abda venv create|list`)
+- [x] Real-time VM CPU, RAM, disk, and uptime telemetry in System Monitor
+- [x] Abda Extensions & Themes Registry (`web/registry.json` + Extensions app)

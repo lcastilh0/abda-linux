@@ -1,0 +1,42 @@
+[
+  {
+    "id": "theme-synthwave",
+    "name": "Synthwave Horizon Theme",
+    "type": "theme",
+    "version": "1.0.0",
+    "description": "Deep neon violet & electric blue desktop wallpaper theme.",
+    "wpClass": "wp-indigo"
+  },
+  {
+    "id": "theme-ocean",
+    "name": "Deep Ocean Theme",
+    "type": "theme",
+    "version": "1.0.0",
+    "description": "Calm arctic cyan and ocean blue gradient desktop theme.",
+    "wpClass": "wp-ocean"
+  },
+  {
+    "id": "starter-python",
+    "name": "Python 3.12 CLI Starter",
+    "type": "starter",
+    "version": "1.0.0",
+    "description": "Creates ~/Projects/py-starter with a ready-to-run Python 3.12 script and venv.",
+    "cmd": "mkdir -p /root/Projects/py-starter && printf 'import sys\\nprint(\"Hello from Abda Python\", sys.version.split()[0])\\n' > /root/Projects/py-starter/app.py"
+  },
+  {
+    "id": "starter-node",
+    "name": "Node.js App Starter",
+    "type": "starter",
+    "version": "1.0.0",
+    "description": "Creates ~/Projects/node-starter with package.json and index.js.",
+    "cmd": "mkdir -p /root/Projects/node-starter && printf '{\"name\":\"node-starter\",\"version\":\"1.0.0\",\"main\":\"index.js\"}\\n' > /root/Projects/node-starter/package.json && printf 'console.log(\"Hello from Abda Node.js\", process.version);\\n' > /root/Projects/node-starter/index.js"
+  },
+  {
+    "id": "pkg-htop",
+    "name": "htop Process Viewer",
+    "type": "package",
+    "version": "apt",
+    "description": "Interactive terminal process viewer installed via abda install htop.",
+    "cmd": "abda install htop"
+  }
+]

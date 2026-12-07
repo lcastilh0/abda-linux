@@ -17,6 +17,8 @@
 - **Live-Synced File Manager**: standard `/root` home directories (`Desktop`, `Documents`, `Downloads`, `Images`, `Music`, `Videos`, `Projects`) synced in real time with the terminal.
 - **Abda Editor**: integrated text and script editor that saves and executes files directly on the Linux filesystem.
 - **Hardware Settings**: configure **RAM** (`256 MB` to `1536 MB`) and **vCPUs** (`1` to `8`) directly from the Settings app.
+- **Persistent Storage**: `/root` files and projects are saved in browser **IndexedDB** (automatically on file changes or via `abda save` / Settings) and restored automatically when you reopen the browser.
+- **Modular Architecture**: cleanly separated into `web/core/`, `web/services/`, and `web/apps/`.
 - **Internet Access**: local network bridge via `c2w-net` supporting `apt-get`, `git clone`, `abda install`, and online workflows.
 
 ---
@@ -36,6 +38,7 @@
 | `abda open <app>` | Open a desktop app from the terminal (`files`, `editor`, `monitor`, `settings`, `about`) |
 | `abda notify "<msg>"` | Send a native desktop notification |
 | `abda new <name>` | Scaffold a new project in `~/Projects/<name>` with `README.md`, `main.py`, and `git init` |
+| `abda save` | Save `/root` files and projects to persistent browser storage (IndexedDB) |
 | `abda clean` | Clean temporary files and package caches |
 
 ---
@@ -91,8 +94,31 @@ abda/
 └── web/
     ├── index.html             # Abda Desktop interface
     ├── desktop.css            # Dark-blue Mint-inspired stylesheet
-    ├── desktop.js             # Window manager, apps, and terminal integration
+    ├── desktop.js             # Entry point bootstrapping core, services, and apps
     ├── abda-logo.svg          # Official Abda Linux vector logo
     ├── server.py              # Local HTTP server with COOP/COEP headers and Range support
+    ├── core/
+    │   ├── wm.js              # Window manager, taskbar window list, and Start Menu
+    │   ├── runtime.js         # Terminal runtime, hardware args, and OSC 777 event bus
+    │   └── utils.js           # UTF-8 Base64 helpers, toast notifications, and clock
+    ├── services/
+    │   └── storage.js         # IndexedDB persistent storage (/root backup & auto-restore)
+    ├── apps/
+    │   ├── files.js           # Live-synced File Manager
+    │   ├── editor.js          # Integrated Abda Editor
+    │   ├── monitor.js         # System Monitor
+    │   └── settings.js        # Hardware (CPU/RAM), Wallpapers, and Storage settings
     └── vendor/                # xterm.js, xterm.css, and xterm-pty
 ```
+
+---
+
+## Roadmap
+
+- [x] Persistent `/root` storage via IndexedDB (`abda save` + auto-restore on boot)
+- [x] Modular frontend architecture (`core/`, `services/`, `apps/`)
+- [ ] Syntax highlighting in Abda Editor (CodeMirror)
+- [ ] Visual Git client (`status`, `diff`, `commit`)
+- [ ] Node.js & Python `venv` manager
+- [ ] Real-time VM CPU/RAM telemetry in System Monitor
+- [ ] Abda App & Extension Registry (`abda install` custom apps/themes)

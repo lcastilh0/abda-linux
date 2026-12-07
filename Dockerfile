@@ -4,14 +4,28 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV TERM=xterm-256color
 ENV HOME=/root
 
-# Core utilities + sudo + git + python3.12 + docker
+# Core utilities + networking + admin tools + dev stack
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash \
     coreutils \
     nano \
+    vim \
     procps \
+    htop \
+    tree \
+    jq \
+    zip \
+    unzip \
     sudo \
     ca-certificates \
+    curl \
+    wget \
+    net-tools \
+    iproute2 \
+    iputils-ping \
+    dnsutils \
+    cron \
+    apache2 \
     git \
     python3.12 \
     python3.12-venv \
@@ -20,6 +34,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     docker.io \
     && ln -sf /usr/bin/python3.12 /usr/local/bin/python \
     && ln -sf /usr/bin/python3.12 /usr/local/bin/python3 \
+    && printf '<!DOCTYPE html><html><head><title>Abda Linux 1.0 — Apache2</title></head><body style="font-family:sans-serif;background:#0b1220;color:#f1f5f9;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><h1 style="color:#38bdf8">Abda Linux 1.0</h1><p>Apache2 HTTP Server is running!</p></div></body></html>\n' > /var/www/html/index.html \
     && rm -rf /var/lib/apt/lists/*
 
 # Abda Linux OS identity

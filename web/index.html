@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abda Linux 1.0</title>
+    <link rel="icon" type="image/svg+xml" href="./abda-logo.svg" />
+    <link rel="stylesheet" href="./vendor/xterm.css" />
+    <link rel="stylesheet" href="./desktop.css" />
+  </head>
+  <body>
+    <div id="desktop" class="wp-blue">
+      <!-- Centered Abda Logo Emblem -->
+      <div class="center-emblem">
+        <img src="./abda-logo.svg" alt="Abda Linux" />
+        <div class="emblem-title">ABDA LINUX</div>
+        <div class="emblem-sub">1.0 GENESIS</div>
+      </div>
+
+      <!-- Desktop Icons -->
+      <div id="desktop-icons">
+        <div class="desk-icon" data-app="terminal">
+          <div class="ico">💻</div>
+          <span>Terminal</span>
+        </div>
+        <div class="desk-icon" data-app="files">
+          <div class="ico">📁</div>
+          <span>Files</span>
+        </div>
+        <div class="desk-icon" data-app="editor">
+          <div class="ico">📝</div>
+          <span>Editor</span>
+        </div>
+        <div class="desk-icon" data-app="monitor">
+          <div class="ico">📊</div>
+          <span>System</span>
+        </div>
+        <div class="desk-icon" data-app="settings">
+          <div class="ico">⚙️</div>
+          <span>Settings</span>
+        </div>
+      </div>
+
+      <!-- Window: Terminal -->
+      <section class="window" id="win-terminal" data-app="terminal" data-icon="💻" data-title="Terminal" style="top: 30px; left: 126px; width: 840px; height: 520px">
+        <div class="win-header">
+          <div class="win-title"><span>💻</span><span>Terminal — abda@abda-linux</span></div>
+          <div class="win-controls">
+            <button class="win-btn min" title="Minimize">−</button>
+            <button class="win-btn max" title="Maximize">□</button>
+            <button class="win-btn close" title="Close">×</button>
+          </div>
+        </div>
+        <div class="win-body" style="overflow: hidden">
+          <div id="terminal-mount"></div>
+        </div>
+        <div class="win-resize"></div>
+      </section>
+
+      <!-- Window: Files -->
+      <section class="window hidden" id="win-files" data-app="files" data-icon="📁" data-title="Files" style="top: 62px; left: 170px; width: 720px; height: 470px">
+        <div class="win-header">
+          <div class="win-title"><span>📁</span><span>Files</span></div>
+          <div class="win-controls">
+            <button class="win-btn min" title="Minimize">−</button>
+            <button class="win-btn max" title="Maximize">□</button>
+            <button class="win-btn close" title="Close">×</button>
+          </div>
+        </div>
+        <div class="files-toolbar">
+          <button id="files-up-btn" class="btn-ghost" type="button" title="Parent folder">↑ Up</button>
+          <button id="files-refresh-btn" class="btn-ghost" type="button" title="Refresh">↻</button>
+          <div id="files-path" class="path-bar">/root</div>
+          <button id="files-new-folder-btn" class="btn-primary" type="button">+ New Folder</button>
+          <button id="files-new-file-btn" class="btn-ghost" type="button">+ New File</button>
+          <button id="files-open-term" class="btn-ghost" type="button" title="Open folder in Terminal">💻</button>
+        </div>
+        <div class="win-body">
+          <div class="app-split">
+            <aside class="app-sidebar">
+              <div class="side-item active" data-dir="/root">🏠 Home</div>
+              <div class="side-item" data-dir="/root/Desktop">🖥️ Desktop</div>
+              <div class="side-item" data-dir="/root/Documents">📄 Documents</div>
+              <div class="side-item" data-dir="/root/Downloads">⬇️ Downloads</div>
+              <div class="side-item" data-dir="/root/Images">🖼️ Images</div>
+              <div class="side-item" data-dir="/root/Music">🎵 Music</div>
+              <div class="side-item" data-dir="/root/Videos">🎬 Videos</div>
+              <div class="side-item" data-dir="/root/Projects">🚀 Projects</div>
+              <div class="side-item" data-dir="/etc">⚙️ /etc</div>
+            </aside>
+            <div class="app-content">
+              <div id="file-grid" class="file-grid"></div>
+            </div>
+          </div>
+        </div>
+        <div class="win-resize"></div>
+      </section>
+
+      <!-- Window: Editor -->
+      <section class="window hidden" id="win-editor" data-app="editor" data-icon="📝" data-title="Text Editor" style="top: 82px; left: 220px; width: 680px; height: 450px">
+        <div class="win-header">
+          <div class="win-title"><span>📝</span><span>Abda Editor</span></div>
+          <div class="win-controls">
+            <button class="win-btn min" title="Minimize">−</button>
+            <button class="win-btn max" title="Maximize">□</button>
+            <button class="win-btn close" title="Close">×</button>
+          </div>
+        </div>
+        <div class="win-body">
+          <div class="editor-bar">
+            <input id="editor-path" type="text" value="/root/Documents/welcome.txt" />
+            <button id="editor-save-btn" class="btn-primary" type="button">Save</button>
+            <button id="editor-run-btn" class="btn-ghost" type="button">▶ Run</button>
+          </div>
+          <textarea id="editor-area">Welcome to Abda Linux 1.0!
+
+Create folders and files in Files, edit them here, and save directly to the system.
+</textarea>
+        </div>
+        <div class="win-resize"></div>
+      </section>
+
+      <!-- Window: System Monitor -->
+      <section class="window hidden" id="win-monitor" data-app="monitor" data-icon="📊" data-title="System Monitor" style="top: 96px; left: 270px; width: 490px; height: 340px">
+        <div class="win-header">
+          <div class="win-title"><span>📊</span><span>System Monitor</span></div>
+          <div class="win-controls">
+            <button class="win-btn min" title="Minimize">−</button>
+            <button class="win-btn max" title="Maximize">□</button>
+            <button class="win-btn close" title="Close">×</button>
+          </div>
+        </div>
+        <div class="win-body">
+          <div class="app-content">
+            <div class="card-grid">
+              <div class="stat-card">
+                <div class="stat-label">System Status</div>
+                <div id="mon-status" class="stat-value">Starting...</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Uptime</div>
+                <div id="mon-uptime" class="stat-value">0m 00s</div>
+              </div>
+              <div class="stat-card" style="grid-column: span 2">
+                <div class="stat-label">Memory Usage</div>
+                <div id="mon-mem" class="stat-value">Calculating...</div>
+                <div class="bar-track"><div id="mon-mem-bar" class="bar-fill" style="width: 20%"></div></div>
+              </div>
+            </div>
+            <div style="margin-top: auto; display: flex; justify-content: flex-end">
+              <button id="mon-run-ps" class="btn-primary" type="button">View Processes in Terminal</button>
+            </div>
+          </div>
+        </div>
+        <div class="win-resize"></div>
+      </section>
+
+      <!-- Window: Settings -->
+      <section class="window hidden" id="win-settings" data-app="settings" data-icon="⚙️" data-title="Settings" style="top: 58px; left: 240px; width: 540px; height: 490px">
+        <div class="win-header">
+          <div class="win-title"><span>⚙️</span><span>Abda Linux Settings</span></div>
+          <div class="win-controls">
+            <button class="win-btn min" title="Minimize">−</button>
+            <button class="win-btn max" title="Maximize">□</button>
+            <button class="win-btn close" title="Close">×</button>
+          </div>
+        </div>
+        <div class="win-body">
+          <div class="app-content">
+            <div style="font-size: 13px; font-weight: 600">System Performance (CPU &amp; Memory)</div>
+            <div class="hw-box">
+              <div class="hw-grid">
+                <label class="hw-field">
+                  RAM Memory
+                  <select id="cfg-ram">
+                    <option value="256">256 MB</option>
+                    <option value="512" selected>512 MB (Fast Default)</option>
+                    <option value="1024">1024 MB (1 GB)</option>
+                    <option value="1536">1536 MB (1.5 GB)</option>
+                  </select>
+                </label>
+                <label class="hw-field">
+                  CPU Cores
+                  <select id="cfg-cpus">
+                    <option value="1">1 vCPU</option>
+                    <option value="2">2 vCPUs</option>
+                    <option value="4" selected>4 vCPUs (Fast Default)</option>
+                    <option value="6">6 vCPUs</option>
+                    <option value="8">8 vCPUs</option>
+                  </select>
+                </label>
+              </div>
+              <div class="hw-actions">
+                <span class="hw-hint">Adjust CPU and RAM as needed and restart to apply changes.</span>
+                <button id="cfg-apply-btn" class="btn-primary" type="button" style="white-space: nowrap">Apply &amp; Restart</button>
+              </div>
+            </div>
+
+            <div style="font-size: 13px; font-weight: 600; margin-top: 4px">Wallpaper</div>
+            <div class="wp-grid">
+              <div class="wp-card active" data-wp="wp-blue" style="background: linear-gradient(145deg, #0b1220, #1d4ed8, #09101c)">Abda Blue</div>
+              <div class="wp-card" data-wp="wp-ocean" style="background: linear-gradient(145deg, #061523, #0369a1, #05111c)">Deep Ocean</div>
+              <div class="wp-card" data-wp="wp-charcoal" style="background: linear-gradient(145deg, #14171c, #242b38, #111419)">Charcoal Pro</div>
+              <div class="wp-card" data-wp="wp-indigo" style="background: linear-gradient(145deg, #0e1024, #3730a3, #0b0d1c)">Midnight Indigo</div>
+            </div>
+          </div>
+        </div>
+        <div class="win-resize"></div>
+      </section>
+
+      <!-- Window: About -->
+      <section class="window hidden" id="win-about" data-app="about" data-icon="◈" data-title="About Abda Linux" style="top: 110px; left: 320px; width: 460px; height: 350px">
+        <div class="win-header">
+          <div class="win-title"><span>◈</span><span>About Abda Linux</span></div>
+          <div class="win-controls">
+            <button class="win-btn min" title="Minimize">−</button>
+            <button class="win-btn max" title="Maximize">□</button>
+            <button class="win-btn close" title="Close">×</button>
+          </div>
+        </div>
+        <div class="win-body">
+          <div class="app-content" style="align-items: center; text-align: center; justify-content: center; gap: 12px">
+            <img src="./abda-logo.svg" alt="Abda Linux" style="width: 74px; height: 74px" />
+            <div>
+              <h2 style="font-size: 21px; color: var(--mint)">Abda Linux 1.0</h2>
+              <p style="font-size: 12.5px; color: var(--muted); margin-top: 3px">Genesis Edition • Based on Ubuntu</p>
+            </div>
+            <div style="font-size: 12.5px; color: #d4d4d4; line-height: 1.5; max-width: 350px">
+              Lightweight, modern operating system with a fluid desktop environment and integrated Linux terminal.
+            </div>
+            <button id="about-run-fetch" class="btn-primary" type="button">Open System Info in Terminal</button>
+          </div>
+        </div>
+        <div class="win-resize"></div>
+      </section>
+
+      <!-- Start Menu -->
+      <div id="mint-menu">
+        <div class="menu-top">
+          <img src="./abda-logo.svg" alt="Abda" />
+          <div class="menu-search-wrap">
+            <span>🔍</span>
+            <input id="menu-search" type="text" placeholder="Search applications..." />
+          </div>
+        </div>
+        <div class="menu-body">
+          <div class="menu-rail">
+            <button class="rail-btn" data-app="terminal" title="Terminal">💻</button>
+            <button class="rail-btn" data-app="files" title="Files">📁</button>
+            <button class="rail-btn" data-app="editor" title="Text Editor">📝</button>
+            <button class="rail-btn" data-app="settings" title="Settings">⚙️</button>
+            <div class="rail-spacer"></div>
+            <button id="menu-restart-btn" class="rail-btn" title="Restart Abda Linux">↻</button>
+          </div>
+          <div class="menu-cats">
+            <button class="cat-btn active" data-cat="all" type="button">★ All Apps</button>
+            <button class="cat-btn" data-cat="accessories" type="button">📁 Accessories</button>
+            <button class="cat-btn" data-cat="system" type="button">💻 System</button>
+            <button class="cat-btn" data-cat="preferences" type="button">⚙️ Preferences</button>
+          </div>
+          <div class="menu-apps" id="menu-apps">
+            <div class="menu-item" data-app="terminal" data-cat="system" data-keywords="terminal bash shell console cli commands">
+              <span class="m-ico">💻</span>
+              <div>
+                <div class="m-title">Terminal</div>
+                <div class="m-desc">Abda Linux command line</div>
+              </div>
+            </div>
+            <div class="menu-item" data-app="files" data-cat="accessories" data-keywords="files folders explorer directories">
+              <span class="m-ico">📁</span>
+              <div>
+                <div class="m-title">Files</div>
+                <div class="m-desc">Browse folders and manage files</div>
+              </div>
+            </div>
+            <div class="menu-item" data-app="editor" data-cat="accessories" data-keywords="editor text code notes script">
+              <span class="m-ico">📝</span>
+              <div>
+                <div class="m-title">Abda Editor</div>
+                <div class="m-desc">Text and script editor</div>
+              </div>
+            </div>
+            <div class="menu-item" data-app="monitor" data-cat="system" data-keywords="monitor system memory cpu processes">
+              <span class="m-ico">📊</span>
+              <div>
+                <div class="m-title">System Monitor</div>
+                <div class="m-desc">Track system resources and processes</div>
+              </div>
+            </div>
+            <div class="menu-item" data-app="settings" data-cat="preferences" data-keywords="settings cpu ram memory wallpaper theme">
+              <span class="m-ico">⚙️</span>
+              <div>
+                <div class="m-title">Settings</div>
+                <div class="m-desc">Performance, CPU, memory, and appearance</div>
+              </div>
+            </div>
+            <div class="menu-item" data-app="about" data-cat="preferences" data-keywords="about abda version info system">
+              <span class="m-ico">◈</span>
+              <div>
+                <div class="m-title">About Abda Linux</div>
+                <div class="m-desc">Version 1.0 system details</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-footer">
+          <span>abda@abda-linux</span>
+          <strong style="color: var(--mint)">Abda Linux 1.0</strong>
+        </div>
+      </div>
+
+      <!-- Bottom Panel -->
+      <footer id="panel">
+        <div class="panel-left">
+          <button id="menu-btn" type="button">
+            <img src="./abda-logo.svg" alt="Abda" />
+            <span>Menu</span>
+          </button>
+          <div class="panel-sep"></div>
+          <button class="quick-btn" data-app="terminal" title="Terminal">💻</button>
+          <button class="quick-btn" data-app="files" title="Files">📁</button>
+          <button class="quick-btn" data-app="editor" title="Editor">📝</button>
+          <button class="quick-btn" data-app="settings" title="Settings">⚙️</button>
+          <div class="panel-sep"></div>
+          <div id="window-list"></div>
+        </div>
+
+        <div class="panel-right">
+          <span id="hw-badge" class="tools-badge" style="cursor: pointer" data-app="settings" title="Configure CPU and Memory">4 vCPU • 512 MB</span>
+          <div class="tray-pill">
+            <span id="vm-dot" class="status-dot"></span>
+            <span id="vm-status">Starting...</span>
+          </div>
+          <div id="clock">--:--<small>--/--</small></div>
+          <button id="show-desktop-btn" type="button" title="Show Desktop"></button>
+        </div>
+      </footer>
+
+      <div id="toast"></div>
+    </div>
+
+    <script src="./load.js"></script>
+    <script type="module" src="./desktop.js"></script>
+  </body>
+</html>

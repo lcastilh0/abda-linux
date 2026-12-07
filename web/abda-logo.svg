@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="abdaBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="darkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded shield-leaf emblem in Abda Blue -->
+  <path d="M22 14 H86 C103 14 114 25 114 42 V78 C114 100 96 114 74 114 H42 C25 114 14 103 14 86 V22 C14 17.5 17.5 14 22 14 Z"
+        fill="url(#darkBg)" stroke="url(#abdaBlue)" stroke-width="6.5" />
+  <!-- Geometric 'A' -->
+  <path d="M64 31 L93 93 H79 L72 77 H56 L49 93 H35 L64 31 Z M64 49 L59.5 66 H68.5 L64 49 Z"
+        fill="url(#abdaBlue)" />
+  <!-- Accent dot -->
+  <circle cx="95" cy="33" r="5" fill="#7dd3fc" />
+</svg>
